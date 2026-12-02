@@ -30,14 +30,9 @@ Underscores and Varia are distributed under the terms of the GNU GPL v2 or later
   --text-sm--line-height: calc(1.25 / 0.875);
   --text-lg: 1.125rem;
   --text-lg--line-height: calc(1.75 / 1.125);
-  --text-xl: 1.25rem;
-  --text-xl--line-height: calc(1.75 / 1.25);
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: calc(2 / 1.5);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --leading-tight: 1.25;
-  --leading-snug: 1.375;
   --leading-relaxed: 1.625;
   --radius-md: 9px;
   --radius-lg: 11px;
@@ -262,6 +257,56 @@ body {
   float: right;
   margin-left: calc(var(--spacing) * 8);
 }
+:root {
+  --fs-display: clamp(40px, 3.6vw + 22px, 64px);
+  --fs-h1: clamp(34px, 2.6vw + 22px, 52px);
+  --fs-h2: clamp(25px, 1.1vw + 19px, 32px);
+  --fs-h3: clamp(18px, 0.4vw + 16px, 21px);
+  --fs-lead: clamp(17px, 0.3vw + 15.5px, 19px);
+}
+.t-display {
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-h1, h1.entry-title, h1.page-title {
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.t-h3, h2.entry-title {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.entry-content h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.entry-content h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 500;
+}
 .glass {
   background: rgb(26 37 51 / 0.58);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -381,7 +426,7 @@ body {
 }
 .site-header-bar {
   pointer-events: auto;
-  background: rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / 0.82);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
   backdrop-filter: blur(20px) saturate(170%);
   border: 1px solid rgb(255 255 255 / 0.7);
@@ -390,7 +435,7 @@ body {
   transition: background-color 0.3s,	box-shadow 0.3s;
 }
 .site-header.is-scrolled .site-header-bar {
-  background: rgb(255 255 255 / 0.78);
+  background: rgb(255 255 255 / 0.9);
   box-shadow: 0 10px 30px -12px rgb(26 37 51 / 0.35);
 }
 .admin-bar .site-header {
@@ -485,7 +530,7 @@ body {
   color: var(--color-muted);
 }
 .hm-section h2 {
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: var(--fs-h2);
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -765,9 +810,9 @@ body {
 }
 .vx-title {
   margin-top: 6px;
-  max-width: 18ch;
-  font-size: clamp(24px, 6.2vw, 74px);
-  overflow-wrap: anywhere;
+  max-width: 22ch;
+  font-size: clamp(26px, 3.4vw + 8px, 60px);
+  overflow-wrap: break-word;
   hyphens: auto;
   line-height: 1.02;
   font-weight: 600;
@@ -783,7 +828,7 @@ body {
 }
 .vx-hint {
   margin-top: 16px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: rgb(255 255 255 / 0.55);
 }
 .vortex-info.swap .vx-title {
@@ -1037,7 +1082,7 @@ body {
   border-color: #fff;
 }
 .vx-chip-n {
-  font-size: 12px;
+  font-size: 13px;
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }
@@ -1200,7 +1245,7 @@ body {
 }
 .hm-aika h3 {
   margin-top: 4px;
-  font-size: 22px;
+  font-size: var(--fs-h3);
   line-height: 1.25;
   font-weight: 500;
   color: var(--color-navy);
@@ -1323,6 +1368,186 @@ body {
   color: var(--color-navy);
   font-weight: 500;
   word-break: break-word;
+}
+.hm-kaistat {
+  --vino: clamp(36px, 5vw, 84px);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.hm-kaistat-alku {
+  max-width: 640px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.hm-kaistat-rivi {
+  display: flex;
+  height: clamp(460px, 64vh, 640px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-kaista {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  clip-path: polygon(var(--vino) 0, 100% 0, calc(100% - var(--vino)) 100%, 0 100%);
+  transition: flex-grow 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hm-kaista + .hm-kaista {
+  margin-left: calc(var(--vino) * -1 + 10px);
+}
+.hm-kaista:first-child {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--vino)) 100%, 0 100%);
+}
+.hm-kaista:last-child {
+  clip-path: polygon(var(--vino) 0, 100% 0, 100% 100%, 0 100%);
+}
+.hm-kaistat-rivi:has(.hm-kaista:hover, .hm-kaista:focus-within) .hm-kaista {
+  flex-grow: 0.8;
+}
+.hm-kaistat-rivi:has(.hm-kaista:hover, .hm-kaista:focus-within) .hm-kaista:is(:hover, :focus-within) {
+  flex-grow: 2.4;
+}
+.hm-kaista-linkki {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #fff;
+  background: var(--color-navy-deep);
+  outline: none;
+}
+.hm-kaista-kuva img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),	filter 0.6s;
+}
+.hm-kaista:hover .hm-kaista-kuva img, .hm-kaista:focus-within .hm-kaista-kuva img {
+  transform: scale(1);
+}
+.hm-kaistat-rivi:has(.hm-kaista:hover, .hm-kaista:focus-within) .hm-kaista:not(:hover):not(:focus-within) .hm-kaista-kuva img {
+  filter: brightness(0.6) saturate(0.7);
+}
+.hm-kaista-linkki::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 24 34 / 0.92) 0%, rgb(16 24 34 / 0.55) 38%, rgb(16 24 34 / 0.05) 70%);
+}
+.hm-kaista-sisus {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  padding: 0 calc(var(--vino) + 20px) clamp(24px, 3vw, 40px) clamp(24px, 2.6vw, 40px);
+}
+.hm-kaista-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.82);
+}
+.hm-kaista-nimi {
+  margin-top: 6px;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  hyphens: manual;
+  transition: font-size 0.5s;
+}
+.hm-kaistat-rivi:has(.hm-kaista:hover, .hm-kaista:focus-within) .hm-kaista:not(:hover):not(:focus-within) .hm-kaista-nimi {
+  font-size: clamp(22px, 1vw + 12px, 26px);
+}
+.hm-kaista-lisa {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),	opacity 0.4s;
+}
+.hm-kaista-lisa-sisus {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  width: min(440px, 100%);
+}
+.hm-kaista-tagline {
+  display: block;
+  margin-top: 14px;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+.hm-kaista-kuvaus {
+  display: -webkit-box;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.86);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hm-kaista-siirry {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-green);
+}
+.hm-kaista:hover .hm-kaista-lisa, .hm-kaista:focus-within .hm-kaista-lisa {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.hm-kaista-linkki:focus-visible::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 3px solid var(--color-green);
+  pointer-events: none;
+}
+@media (hover: none), (max-width: 899px) {
+  .hm-kaista-lisa {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+@media (max-width: 899px) {
+  .hm-kaistat-rivi {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+  .hm-kaista,	.hm-kaista:first-child,	.hm-kaista:last-child {
+    flex: none;
+    height: clamp(300px, 70vw, 380px);
+    clip-path: none;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .hm-kaista + .hm-kaista {
+    margin-left: 0;
+  }
+  .hm-kaista-sisus {
+    padding: 0 24px 24px;
+  }
+  .hm-kaista-linkki::after {
+    background: linear-gradient(to top, rgb(16 24 34 / 0.94) 0%, rgb(16 24 34 / 0.78) 50%, rgb(16 24 34 / 0.15) 85%);
+  }
+  .hm-kaista-kuvaus {
+    -webkit-line-clamp: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-kaista,	.hm-kaista-kuva img,	.hm-kaista-lisa {
+    transition: none;
+  }
 }
 .pointer-events-none {
   pointer-events: none;
@@ -2013,14 +2238,14 @@ body {
 .max-w-\[300px\] {
   max-width: 300px;
 }
-.max-w-\[380px\] {
-  max-width: 380px;
-}
 .max-w-\[440px\] {
   max-width: 440px;
 }
 .max-w-\[560px\] {
   max-width: 560px;
+}
+.max-w-\[600px\] {
+  max-width: 600px;
 }
 .max-w-\[620px\] {
   max-width: 620px;
@@ -2241,6 +2466,9 @@ body {
 .p-7 {
   padding: calc(var(--spacing) * 7);
 }
+.p-8 {
+  padding: calc(var(--spacing) * 8);
+}
 .px-3 {
   padding-inline: calc(var(--spacing) * 3);
 }
@@ -2357,10 +2585,6 @@ body {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 }
-.text-xl {
-  font-size: var(--text-xl);
-  line-height: var(--tw-leading, var(--text-xl--line-height));
-}
 .text-xs {
   font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -2371,46 +2595,8 @@ body {
 .text-\[15px\] {
   font-size: 15px;
 }
-.text-\[17px\] {
-  font-size: 17px;
-}
-.text-\[26px\] {
-  font-size: 26px;
-}
-.text-\[30px\] {
-  font-size: 30px;
-}
-.text-\[32px\] {
-  font-size: 32px;
-}
 .text-\[34px\] {
   font-size: 34px;
-}
-.text-\[38px\] {
-  font-size: 38px;
-}
-.text-\[40px\] {
-  font-size: 40px;
-}
-.leading-\[1\.02\] {
-  --tw-leading: 1.02;
-  line-height: 1.02;
-}
-.leading-\[1\.04\] {
-  --tw-leading: 1.04;
-  line-height: 1.04;
-}
-.leading-\[1\.08\] {
-  --tw-leading: 1.08;
-  line-height: 1.08;
-}
-.leading-\[1\.12\] {
-  --tw-leading: 1.12;
-  line-height: 1.12;
-}
-.leading-\[1\.15\] {
-  --tw-leading: 1.15;
-  line-height: 1.15;
 }
 .leading-none {
   --tw-leading: 1;
@@ -2420,14 +2606,6 @@ body {
   --tw-leading: var(--leading-relaxed);
   line-height: var(--leading-relaxed);
 }
-.leading-snug {
-  --tw-leading: var(--leading-snug);
-  line-height: var(--leading-snug);
-}
-.leading-tight {
-  --tw-leading: var(--leading-tight);
-  line-height: var(--leading-tight);
-}
 .font-medium {
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
@@ -2436,17 +2614,9 @@ body {
   --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 }
-.tracking-\[-0\.01em\] {
-  --tw-tracking: -0.01em;
-  letter-spacing: -0.01em;
-}
 .tracking-\[-0\.02em\] {
   --tw-tracking: -0.02em;
   letter-spacing: -0.02em;
-}
-.tracking-\[-0\.03em\] {
-  --tw-tracking: -0.03em;
-  letter-spacing: -0.03em;
 }
 .text-green-text {
   color: var(--color-green-text);
@@ -2471,14 +2641,6 @@ body {
 @supports (color: color-mix(in lab, red, red)) {
   .text-navy\/75 {
     color: color-mix(in oklab, var(--color-navy) 75%, transparent);
-  }
-}
-.text-navy\/80 {
-  color: color-mix(in srgb, #243346 80%, transparent);
-}
-@supports (color: color-mix(in lab, red, red)) {
-  .text-navy\/80 {
-    color: color-mix(in oklab, var(--color-navy) 80%, transparent);
   }
 }
 .text-onnavy-muted {
@@ -2714,6 +2876,11 @@ body {
   }
 }
 @media (width >= 40rem) {
+  .sm\:grid-cols-\[1fr_auto\] {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (width >= 40rem) {
   .sm\:grid-cols-\[140px_1fr_auto\] {
     grid-template-columns: 140px 1fr auto;
   }
@@ -2724,6 +2891,11 @@ body {
   }
 }
 @media (width >= 40rem) {
+  .sm\:items-center {
+    align-items: center;
+  }
+}
+@media (width >= 40rem) {
   .sm\:p-6 {
     padding: calc(var(--spacing) * 6);
   }
@@ -2731,6 +2903,11 @@ body {
 @media (width >= 40rem) {
   .sm\:p-10 {
     padding: calc(var(--spacing) * 10);
+  }
+}
+@media (width >= 40rem) {
+  .sm\:p-12 {
+    padding: calc(var(--spacing) * 12);
   }
 }
 @media (width >= 40rem) {
@@ -2806,53 +2983,6 @@ body {
 @media (width >= 40rem) {
   .sm\:text-right {
     text-align: right;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[32px\] {
-    font-size: 32px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[36px\] {
-    font-size: 36px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[44px\] {
-    font-size: 44px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[48px\] {
-    font-size: 48px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[52px\] {
-    font-size: 52px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[60px\] {
-    font-size: 60px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:text-\[64px\] {
-    font-size: 64px;
-  }
-}
-@media (width >= 40rem) {
-  .sm\:leading-\[1\.06\] {
-    --tw-leading: 1.06;
-    line-height: 1.06;
   }
 }
 @media (width >= 48rem) {
