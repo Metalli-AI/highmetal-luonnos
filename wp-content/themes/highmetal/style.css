@@ -1597,6 +1597,256 @@ body {
     gap: 14px;
   }
 }
+.hm-aikajana.is-interactive {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 2.5rem;
+}
+.hm-aikajana.is-interactive::before {
+  display: none;
+}
+.hm-aj-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.hm-aj-vuodet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  max-height: 460px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.hm-aj-vuodet::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(36 51 70 / 0.16);
+}
+.hm-aj-vuosi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 10px 7px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s,	font-size 0.25s;
+}
+.hm-aj-vuosi:hover {
+  color: var(--color-navy);
+}
+.hm-aj-vuosi:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+.hm-aj-piste {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: 3px;
+  border: 2px solid rgb(36 51 70 / 0.3);
+  border-radius: 50%;
+  background: #fff;
+  transition: width 0.25s,	height 0.25s,	margin 0.25s,	background-color 0.25s,	border-color 0.25s;
+}
+.hm-aj-vuosi[aria-selected='true'] {
+  color: var(--color-navy);
+  font-size: 20px;
+  font-weight: 600;
+}
+.hm-aj-vuosi[aria-selected='true'] .hm-aj-piste {
+  width: 15px;
+  height: 15px;
+  margin-left: 0;
+  border-color: var(--color-green);
+  background: var(--color-green);
+}
+.hm-aj-nuoli {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border: 1px solid rgb(36 51 70 / 0.15);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: border-color 0.2s,	opacity 0.2s;
+}
+.hm-aj-nuoli:hover:not(:disabled) {
+  border-color: var(--color-navy);
+}
+.hm-aj-nuoli:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hm-aj-nuoli:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+.hm-aj-nakyma {
+  display: grid;
+  min-width: 0;
+}
+.hm-aikajana.is-interactive .hm-aika {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: 'kuva vuosi'	'kuva otsikko'	'kuva teksti';
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(24px, 3.5vw, 48px);
+  align-content: start;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+}
+.hm-aikajana.is-interactive .hm-aika:not(:has(.wp-block-image)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'vuosi' 'otsikko' 'teksti';
+}
+.hm-aikajana.is-interactive .hm-aika::before {
+  display: none;
+}
+.hm-aikajana.is-interactive .hm-aika.on {
+  visibility: visible;
+  opacity: 1;
+}
+.hm-aikajana.is-interactive .hm-aika > * {
+  margin: 0;
+}
+.hm-aikajana.is-interactive .hm-vuosi {
+  grid-area: vuosi;
+  font-size: var(--fs-display);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-green-text);
+}
+.hm-aikajana.is-interactive .hm-aika h3 {
+  grid-area: otsikko;
+  margin-top: 14px;
+  font-size: var(--fs-h3);
+}
+.hm-aikajana.is-interactive .hm-aika p:not(.hm-vuosi) {
+  grid-area: teksti;
+  max-width: 52ch;
+  margin-top: 10px;
+  margin-left: 0;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+.hm-aikajana.is-interactive .hm-aika .wp-block-image {
+  grid-area: kuva;
+  max-width: none;
+  margin: 0;
+}
+.hm-aikajana.is-interactive .hm-aika .wp-block-image img {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+.hm-aika.tulee {
+  animation: hm-aj-alas 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hm-aika.tulee[data-suunta='ylos'] {
+  animation-name: hm-aj-ylos;
+}
+@keyframes hm-aj-alas {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes hm-aj-ylos {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@media (max-width: 699px) {
+  .hm-aikajana.is-interactive {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .hm-aj-rail {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+  }
+  .hm-aj-nuoli {
+    flex: none;
+    margin: 0;
+  }
+  .hm-aj-nuoli svg {
+    transform: rotate(-90deg);
+  }
+  .hm-aj-vuodet {
+    flex: 1;
+    flex-direction: row;
+    gap: 4px;
+    min-width: 0;
+    max-height: none;
+    padding: 4px 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .hm-aj-vuodet::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .hm-aj-vuosi {
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .hm-aj-vuosi[aria-selected='true'] {
+    font-size: 15px;
+  }
+  .hm-aj-piste {
+    order: -1;
+    margin-left: 0;
+  }
+  .hm-aikajana.is-interactive .hm-aika:not(.on) {
+    display: none;
+  }
+  .hm-aikajana.is-interactive .hm-aika {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'vuosi' 'kuva' 'otsikko' 'teksti';
+    grid-template-rows: none;
+  }
+  .hm-aikajana.is-interactive .hm-vuosi {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .hm-aikajana.is-interactive .hm-aika .wp-block-image img {
+    aspect-ratio: 16 / 10;
+  }
+}
 .pointer-events-none {
   pointer-events: none;
 }
